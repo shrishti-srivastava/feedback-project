@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #1f4037, #99f2c8); 
+            background-attachment: fixed;
+            background-size: cover;
+            padding: 30px;
+            color: #333;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: rise 25s linear infinite;
+            pointer-events: none;
+            filter: blur(1px);
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-1100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px #fff;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .instructions {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.5;
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .form-wrapper {
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(6px);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        input, textarea, select {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+            background-color: #f0f8ff;
+            color: #000;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button[type="submit"] {
+            background-color: #ffffff;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            align-self: center;
+            width: 150px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #f1f1f1;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubbles" aria-hidden="true">
+        <script>
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 40 + 20;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                document.querySelector('.bubbles').appendChild(bubble);
+            }
+        </script>
+    </div>
+
+    <div class="container">
+        <h2>Feedback Form</h2>
+
+        <div class="instructions">
+            Please fill out the feedback form below. Your responses help us improve our courses.  
+            Be honest and constructive. It only takes a minute!
+        </div>
+
+        <div class="form-wrapper">
+            <form id="feedbackForm" method="POST">
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="text" name="name" placeholder="Your Name (e.g., John Doe)" required>
+
+                <select name="course" required>
+                    <option value="">-- Select Your Course --</option>
+                    <option value="Data Structures">Data Structures</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Machine Learning">Machine Learning</option>
+                    <option value="Cyber Security">Cyber Security</option>
+                    <option value="Cloud Computing">Cloud Computing</option>
+                    <option value="Database Systems">Database Systems</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <textarea name="learned" placeholder="What did you learn from the course?" required></textarea>
+
+                <textarea name="attraction" placeholder="How are you attracted towards that course?" required></textarea>
+
+                <textarea name="comments" placeholder="Write your feedback here (what went well, what can improve)..." required></textarea>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
